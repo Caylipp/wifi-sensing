@@ -15,6 +15,9 @@ A prototype that visualizes how people **disturb a Wi-Fi radio link**, the basic
 - `server.js` pings the gateway at 5 Hz to keep the RSSI value fresh and streams the samples to the browser via **Server-Sent Events**.
 - Calibrate for 15 s with the path clear, then movement near the Mac–router line becomes visible.
 
+## Menu bar app (macOS 14+)
+Build with `mac/build.sh` (plain `swiftc`), output `mac/build/WLAN-Sensing.app`. Shows RSSI, motion state, chart and optional notification; logic in `shared/Sensing.swift`, tests via `shared/test.sh`.
+
 ## Limits (honestly)
 
 - RSSI is a single number per sample, not full CSI: it detects motion, but not stationary people, breathing or position.
