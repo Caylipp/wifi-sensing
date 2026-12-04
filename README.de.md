@@ -17,6 +17,7 @@ Visualisiert, wie Menschen die WLAN-Funkstrecke stören. Zwei Datenquellen, glei
 - Menüleiste: Linien-Icon (SF Symbols) + Entfernungsschätzung; Popover mit Zustand (leer/Bewegung), Diagramm, RSSI, Streuung, Latenz.
 - **Kalibrieren** (15 s, Strecke frei) setzt die Schwelle; optional Mitteilung bei Bewegung (Schalter im Popover).
 - Logik (Erkennung, Kalibrierung, Entfernung) in `shared/Sensing.swift`, Tests: `shared/test.sh`.
+- Eigenes Icon: `mac/icon/icon.svg`, `mac/icon/make-icns.sh` erzeugt `AppIcon.icns` (wird von `build.sh` eingebunden). Schalter „Beim Anmelden starten“ im Popover (standardmäßig aus).
 - Testhilfe: `WLANSensing --snapshot out.png` rendert das Popover als Bild.
 
 ## Grenzen

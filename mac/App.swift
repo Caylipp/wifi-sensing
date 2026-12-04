@@ -1,4 +1,5 @@
 import SwiftUI
+import ServiceManagement
 
 @main
 struct WLANSensingApp: App {
@@ -77,6 +78,7 @@ struct PopoverView: View {
                 Button("Hier = 1 m") { monitor.calibrateOneMeter() }
             }
             Toggle("Mitteilung bei Bewegung", isOn: $monitor.notify).toggleStyle(.checkbox).font(.caption)
+            LoginItemToggle()
             Button("Beenden") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
         }
         .padding(14).frame(width: 340)
@@ -84,6 +86,39 @@ struct PopoverView: View {
 
     func row(_ k: String, _ v: String) -> some View {
         GridRow { Text(k).foregroundStyle(.secondary); Text(v) }
+    }
+}
+
+/// Schalter "Beim Anmelden starten" über SMAppService.mainApp. Der Status wird immer vom System gelesen.
+struct LoginItemToggle: View {
+    @State private var enabled = SMAppService.mainApp.status == .enabled
+    @State private var hint: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle("Beim Anmelden starten", isOn: Binding(
+                get: { enabled },
+                set: { set($0) }
+            )).toggleStyle(.checkbox).font(.caption)
+            if let hint { Text(hint).font(.caption2).foregroundStyle(.secondary) }
+        }
+        .onAppear { refresh() }
+    }
+
+    private func refresh() {
+        let st = SMAppService.mainApp.status
+        enabled = (st == .enabled)
+        hint = st == .requiresApproval ? "Bitte in den Systemeinstellungen unter Anmeldeobjekte erlauben." : nil
+    }
+
+    private func set(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            refresh()
+        } catch {
+            refresh()
+            hint = "Fehler: \(error.localizedDescription)"
+        }
     }
 }
 
